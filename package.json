@@ -1,0 +1,16 @@
+{
+  "name": "stackgarden",
+  "version": "1.0.0",
+  "description": "Compare folded stacks or sampled CPU profiles offline. Explore the flame graph, normalized deltas and self samples by full call path.",
+  "license": "MIT",
+  "main": "src/core.js",
+  "bin": {"stackgarden": "tools/report.cjs"},
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "test": "node --test tests/core.test.cjs tests/export.test.cjs tests/cli.test.cjs",
+    "test:browser": "node tests/browser.cjs",
+    "portable": "node tools/inline.cjs"
+  },
+  "files": ["LICENSE", "index.html", "src", "tools", "examples", "tests", "README.zh-CN.md", "docs"],
+  "keywords": ["flamegraph", "cpuprofile", "profiling", "performance", "offline", "visualization"]
+}

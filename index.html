@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' 'self'; script-src 'unsafe-inline' 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>StackGarden · Profile comparison</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23142d33'/%3E%3Cpath stroke='%2391fac9' stroke-width='5' d='M7 28H29M13 20H32M20 12H32'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="src/studio.css">
+  <script defer src="src/core.js"></script>
+  <script defer src="src/export.js"></script>
+  <script defer src="src/demo.js"></script>
+  <script defer src="src/studio.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <span class="brand"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><g fill="#98f9cc"><rect x="0" y="21" width="23" height="7" rx="2"/><rect x="5" y="12" width="26" height="7" rx="2"/><rect x="12" y="3" width="15" height="7" rx="2"/></g></svg>StackGarden</span>
+    <div class="nav">
+      <button id="guide"><span data-zh="说明">Guide</span></button>
+      <button id="language" lang="zh-CN">中文</button>
+      <button id="open" data-zh="导入记录">Import profiles</button>
+      <button id="export" class="primary"><span data-zh="导出">Export</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-6-6 6 6 6-6M4 17v4h16v-4"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="title"><h1 data-zh="采样记录对比">Profile comparison</h1><span id="origin"></span></div>
+  <section id="pair" aria-label="A / B">
+    <button class="slot" id="slot0"><span class="letter">A</span><strong></strong><span class="count"></span></button>
+    <button id="swap"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18l-5-5M21 16H3l5 5"/></svg></button>
+    <button class="slot" id="slot1"><span class="letter">B</span><strong></strong><span class="count"></span></button>
+  </section>
+  <section class="panel" id="forest">
+    <div class="toolbar">
+      <div id="bread"></div>
+      <div class="findbar">
+        <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" id="search" maxlength="320" autocomplete="off" spellcheck="false">
+          <kbd>/</kbd>
+        </label>
+        <button id="flip"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V4l-4 4M18 4v16l4-4"/></svg></button>
+      </div>
+    </div>
+    <div id="chart"></div>
+    <div class="chartFoot">
+      <div class="key"><span data-zh="占比下降">Lower share</span><div id="scale"></div><span data-zh="占比上升">Higher share</span></div>
+      <span id="summary" role="status"></span>
+    </div>
+  </section>
+  <div class="split">
+    <section class="panel" id="changes">
+      <div class="subhead"><h2 data-zh="采样变化">Sample changes</h2>
+        <div class="switch"><button id="self" data-zh="仅自身">Self</button><button id="inclusive" data-zh="含子调用">Inclusive</button></div>
+      </div>
+      <div class="listHead"><span data-zh="栈帧 / 路径">Frame / path</span>
+        <button id="orderA">A</button><button id="orderB">B</button>
+        <button id="orderDelta" data-zh="变化">Change</button>
+      </div>
+      <div id="rows"></div>
+      <div class="pager"><span id="pages"></span><button id="previous">←</button><button id="next">→</button></div>
+    </section>
+    <aside class="panel" id="detail">
+      <div id="detailBody"></div>
+      <button id="zoom" class="dark" data-zh="聚焦该调用路径">Focus this stack</button>
+    </aside>
+  </div>
+  <footer><span>StackGarden 1.0 · MIT</span><span data-zh="仅在本机处理，不自动保存。">Local only. No automatic saves.</span></footer>
+</main>
+<div id="hover" hidden></div>
+<dialog id="importDialog" aria-labelledby="importTitle">
+  <div class="head"><h2 id="importTitle" data-zh="导入记录">Import profiles</h2><button class="close">×</button></div>
+  <p data-zh="分别选择两个文件，或粘贴折叠栈文本。支持带 samples 的 .cpuprofile。">Choose files or paste folded stacks. Sampled .cpuprofile files also work.</p>
+  <div id="fields"></div>
+  <p class="error" id="problem" role="alert"></p>
+  <div class="actions">
+    <label class="load"><input type="file" id="load" accept=".json"><span data-zh="打开工程">Open project</span></label>
+    <button id="sample" data-zh="载入示例">Load example</button>
+    <button id="apply" class="dark" data-zh="开始对比">Compare</button>
+  </div>
+</dialog>
+<dialog id="exportDialog" aria-labelledby="exportTitle">
+  <div class="head"><h2 id="exportTitle" data-zh="导出全部记录">Export full comparison</h2><button class="close">×</button></div>
+  <p data-zh="导出完整对比，不应用搜索或缩放。名称和调用路径可能包含私人信息，分享前请核对。">Includes all paths, independent of search and zoom. Check names and call paths before sharing.</p>
+  <button class="download" id="saveSVG"><b>SVG</b><span data-zh="静态火焰图">Static flame graph</span><span>↓</span></button>
+  <button class="download" id="saveCSV"><b>CSV</b><span data-zh="逐路径采样与变化">Samples &amp; deltas per path</span><span>↓</span></button>
+  <button class="download" id="saveJSON"><b>JSON</b><span data-zh="可重新导入的对比工程">Reloadable comparison project</span><span>↓</span></button>
+  <p data-zh="工程保留折叠栈和标签，不含原始 CPU 文件、时序或视图设置。">Projects retain folded stacks and labels, not raw CPU files, chronology or view settings.</p>
+</dialog>
+<dialog id="helpDialog" aria-labelledby="helpTitle">
+  <div class="head"><h2 id="helpTitle" data-zh="如何读图">Reading the graph</h2><button class="close">×</button></div>
+  <p data-zh="每个方块是一条完整路径中的栈帧。宽度是两组采样占比的平均值，比较时按整组总量归一化。空白表示父帧自身的采样。极窄的帧请用下方列表查找。">A block is one frame on a call path. Its width averages its two shares. Space under a block without children represents self samples. Find tiny frames in the list below.</p>
+  <p data-zh="青绿表示下降，橙色表示上升。pp 为百分点，8% → 23% 即 +15 pp。图表不是时间线，采样占比上升不等于程序变慢。">Teal means a decrease, orange an increase. From 8% to 23% is +15 percentage points (pp). This is not a timeline. A larger share does not prove a slowdown.</p>
+  <p data-zh="点栈帧聚焦，点路径返回。按 / 搜索，Esc 清空或返回上一级。「仅自身」计采样停留的帧，「含子调用」也计后代。点列名排序。">Click a frame to focus, then use the path to go back. Press / to search and Esc to clear or move up. Self counts terminal frames; Inclusive also counts descendants. Click column headings to sort.</p>
+  <h3 data-zh="支持的输入">Accepted input</h3>
+  <pre>main;read;parse 80
+main;draw 20</pre>
+  <p data-zh="每行是分号分隔的根到叶路径、空格与正整数。也可用带 samples 数组的 .cpuprofile，按出现次数计数，不按时间加权。CPU 帧按函数名及文件名、行列匹配。移动源码行可能使相同函数分成两组。">Use semicolons from root to leaf, a space and a positive integer. CPU profiles count samples, not time deltas. Frames match by name, file basename and location. Moving a function can split the comparison.</p>
+  <p data-zh="每个输入限 UTF-8、8 MiB、128 层。合并后最多 24,000 个栈帧。关闭前请先导出工程。">UTF-8, 8 MiB and 128 levels per input. Up to 24,000 combined frames. Export a project before closing.</p>
+</dialog>
+</body>
+</html>
