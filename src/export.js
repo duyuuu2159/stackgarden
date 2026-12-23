@@ -27,11 +27,11 @@
     const rows=G.layout(graph,focus);
     const levels=rows.reduce((n,r)=>Math.max(n,r.top+1),0);
     const textSize=width<550 ? 11.5 : 13;
-    const search=query.trim().toLowerCase();
+    const search=query.trim().toLowerCase(), matchesQuery=G.queryMatcher(query);
     const output=[];
     let omitted=0, matches=0;
     for (const {node,left,top,width:ratio} of rows) {
-      const matched = search && node.name.toLowerCase().includes(search);
+      const matched = search && matchesQuery(node);
       if (matched) ++matches;
       const w = ratio * width;
       if (w < 1.5) { ++omitted; continue; }

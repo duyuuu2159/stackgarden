@@ -6,12 +6,14 @@ Compare two sampled CPU profiles or folded stacks without sending them anywhere.
 
 ![The sample comparison, with a warm paint branch and a shrinking decode branch](docs/desktop-en.png)
 
+**Language links.** Open `stackgarden.html?lang=zh-CN` or append `?lang=en` to the editor URL to choose the initial UI language. Without a recognised value the usual default applies. The language switch stays available.
+
 ## Try the example
 
 In the synthetic renderer, `blendTile` goes from 640 of 8,000 samples (8%) to 2,760 of 12,000 (23%). Its **+15 percentage point** change leads the Self list. Click `paint` to focus its children; the inclusive share for that branch rose by 19 points. Switch to **Inclusive** to see ancestors, or search for `sample` to compare three different paths ending with the same name.
 
 - Click A or B to paste folded text, load files or reopen a project. Drafts only replace the chart after both sides validate.
-- Use `/` to search, `Esc` to clear or go up, and Enter on a focused frame to zoom. Use the list for frames too narrow to draw.
+- Use `/` to search frame names. To disambiguate repeated names, search a call-path fragment with `path:renderer;paint;raster;composite;blendTile`; it matches anywhere in the full path, case-insensitively. Use `Esc` to clear or go up, and Enter on a focused frame to zoom. Use the list for frames too narrow to draw.
 - Click column labels to rank by share, absolute change, gains or losses. Flip the graph or swap runs.
 - Export the entire comparison as an SVG, a UTF-8 CSV with a BOM or a reloadable JSON project. Zoom and search do not filter exports. The browser does not autosave.
 

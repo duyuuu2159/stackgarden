@@ -7,7 +7,10 @@
     element.className=cls; element.textContent=value; return element;
   };
   const label=(e,text)=>{e.title=text;e.setAttribute('aria-label',text)};
-  let lang=window.InitialLang || (navigator.language.startsWith('zh') ? 'zh':'en');
+  const linkedLocale = new URLSearchParams(location.search).get('lang')?.toLowerCase();
+  const linkedLanguage = ['zh', 'zh-cn', 'zh-hans'].includes(linkedLocale) ? 'zh'
+    : linkedLocale === 'en' ? 'en' : null;
+  let lang=linkedLanguage || window.InitialLang || (navigator.language.startsWith('zh') ? 'zh':'en');
   const t=(en,zh)=>lang==='zh'?zh:en;
   const textNodes=Array.from(document.querySelectorAll('[data-zh]'),n=>[n,n.textContent]);
   const number=n=>n.toLocaleString('en-US');
@@ -27,9 +30,9 @@
     document.title='StackGarden · '+t('Profile comparison','采样记录对比');
     for(const [n,value] of textNodes)n.textContent=t(value,n.dataset.zh);
     $('language').textContent=t('中文','EN');$('language').lang=t('zh-CN','en');
-    $('search').placeholder=t('Find frame','查找栈帧');
+    $('search').placeholder=t('Frame name or path:…','栈帧名或路径：…');
     for(const [id,en,zh] of [
-      ['search','Find a frame','查找栈帧'],['flip','Reverse the graph direction','上下翻转'],
+      ['search','Find a frame or full path','查找栈帧或完整路径'],['flip','Reverse the graph direction','上下翻转'],
       ['swap','Swap A and B','交换 A、B'],['next','Next page','下一页'],['previous','Previous page','上一页'],
       ['orderA','Sort by A share','按 A 占比排序'],['orderB','Sort by B share','按 B 占比排序'],
       ['orderDelta','Sort: absolute / rising / falling','排序：绝对变化 / 上升 / 下降']

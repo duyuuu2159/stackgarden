@@ -184,12 +184,20 @@
     return result.reverse();
   }
   function pathOf(node) { return ancestors(node).map(n => n.name).join(';'); }
+  function queryMatcher(query = '') {
+    const text = query.trim().toLowerCase();
+    if (text.startsWith('path:')) {
+      const needle = text.slice(5).trim();
+      return node => !!needle && pathOf(node).toLowerCase().includes(needle);
+    }
+    return node => !text || node.name.toLowerCase().includes(text);
+  }
   function inScope(node, focus) {
     while (node && node.depth > focus.depth) node = node.parent;
     return node === focus;
   }
   function rank(graph, {focus = graph.root, query = '', mode = 'self', order = 'change'} = {}) {
-    const word = query.trim().toLowerCase();
+    const matchesQuery = queryMatcher(query);
     const own = mode === 'self';
     const key = own ? 'selfDelta' : 'delta', shares = own ? 'own' : 'shares';
     function score(n) {
@@ -199,7 +207,7 @@
       return Math.abs(n[key]);
     }
     return graph.nodes.filter(n => n.parent && (!own || n.self[0] || n.self[1]) &&
-      (!word || n.name.toLowerCase().includes(word)) && inScope(n, focus))
+      matchesQuery(n) && inScope(n, focus))
       .sort((a,b) => score(b)-score(a) || byMass(a,b) || a.id-b.id);
   }
   function layout(graph, focus=graph.root) {
@@ -230,5 +238,5 @@
     return compare(...value.profiles);
   }
   return Object.freeze({InputError, limits, folded, fromCPU, prepare, compare, ancestors,
-    pathOf, inScope, rank, layout, serialize, deserialize});
+    pathOf, queryMatcher, inScope, rank, layout, serialize, deserialize});
 });

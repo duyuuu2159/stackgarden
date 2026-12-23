@@ -26,6 +26,14 @@ test('a query highlights matches without changing the graph geometry',()=>{
   a.equal(h.matches,1);a.equal(h.height,c.height);a.match(h.content,/opacity="\.31"/);
   const coords=s=>s.match(/translate\([^)]+\)/g);a.deepEqual(coords(c.content),coords(h.content));
 });
+test('path query highlights only a matching full call path',()=>{
+  const g=G.compare({name:'a',text:'renderer;paint;raster;blendTile 2\nrenderer;decode;blendTile 1\nworker;paint;raster;blendTile 1'},
+    {name:'b',text:'renderer;paint;raster;blendTile 1\nrenderer;decode;blendTile 2\nworker;paint;raster;blendTile 1'});
+  const c=V.chart(g,{query:'path:renderer;paint;raster;blendTile'});
+  a.equal(c.matches,1);
+  a.equal((c.content.match(/stroke="#163339"/g)||[]).length,1);
+  a.equal((c.content.match(/opacity="\.31"/g)||[]).length,9);
+});
 test('flipping changes vertical placement; invalid layout sizes fail',()=>{
   const g=graph();a.notEqual(V.chart(g).content,V.chart(g,{invert:true}).content);
   for(const width of [0,59,NaN,Infinity,20000])a.throws(()=>V.chart(g,{width}),RangeError);

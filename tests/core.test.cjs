@@ -77,6 +77,14 @@ test('search, gain, loss, share and absolute sorting agree on the same rows',()=
     a.equal(G.rank(g,{order})[0].name,name);
   a.equal(G.rank(g,{query:' COPY '})[0].name,'Copy');
 });
+test('path: search disambiguates repeated frame labels by full call path',()=>{
+  const g=cmp('renderer;paint;raster;blendTile 2\nrenderer;decode;blendTile 1\nworker;paint;raster;blendTile 1');
+  a.equal(G.rank(g,{query:'blendTile'}).length,3);
+  a.deepEqual(G.rank(g,{query:'PATH:RENDERER;PAINT;RASTER;BLENDTILE'}).map(G.pathOf),
+    ['renderer;paint;raster;blendTile']);
+  a.deepEqual(G.rank(g,{query:'path:renderer;paint',mode:'inclusive'}).map(G.pathOf).sort(),
+    ['renderer;paint','renderer;paint;raster','renderer;paint;raster;blendTile'].sort());
+});
 test('CPU sample occurrences, not hitCount or timeDeltas, define weights',()=>{
   const x=fixture();x.nodes[1].hitCount=90;x.timeDeltas[0]=50000;
   const g=cmp(JSON.stringify(x));

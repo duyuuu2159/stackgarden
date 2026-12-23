@@ -76,7 +76,9 @@ async function desktop(browser){
     const paint=p.locator('g[aria-label^="paint ·"]').first();
     await paint.hover();a.match(await p.innerText('#hover'),/19\.00 pp/);
     await paint.click();a.match(await p.innerText('#bread'),/paint/);a.equal(await p.innerText('#detail strong'),'+19.00 pp');
-    await p.press('body','/');await p.keyboard.type('sample');
+    await p.press('body','/');await p.keyboard.type('path:renderer;paint;raster;composite;blendTile');
+    a.equal(await p.locator('.row').count(),1);a.equal(await p.innerText('.row .label'),'blendTile');
+    await p.fill('#search','sample');
     a.equal(await p.locator('.row').count(),2);
     await p.keyboard.press('Escape');a.equal(await p.inputValue('#search'),'');
     await p.keyboard.press('Escape');a.equal(await p.innerText('#detail h2'),'renderer');

@@ -91,7 +91,7 @@
   <div class="head"><h2 id="helpTitle" data-zh="如何读图">Reading the graph</h2><button class="close">×</button></div>
   <p data-zh="每个方块是一条完整路径中的栈帧。宽度是两组采样占比的平均值，比较时按整组总量归一化。空白表示父帧自身的采样。极窄的帧请用下方列表查找。">A block is one frame on a call path. Its width averages its two shares. Space under a block without children represents self samples. Find tiny frames in the list below.</p>
   <p data-zh="青绿表示下降，橙色表示上升。pp 为百分点，8% → 23% 即 +15 pp。图表不是时间线，采样占比上升不等于程序变慢。">Teal means a decrease, orange an increase. From 8% to 23% is +15 percentage points (pp). This is not a timeline. A larger share does not prove a slowdown.</p>
-  <p data-zh="点栈帧聚焦，点路径返回。按 / 搜索，Esc 清空或返回上一级。「仅自身」计采样停留的帧，「含子调用」也计后代。点列名排序。">Click a frame to focus, then use the path to go back. Press / to search and Esc to clear or move up. Self counts terminal frames; Inclusive also counts descendants. Click column headings to sort.</p>
+  <p data-zh="点栈帧聚焦，点路径返回。按 / 搜索帧名；用 path:renderer;paint;raster;composite;blendTile 可在完整调用路径中查找该片段，从而筛选同名帧。Esc 清空或返回上一级。「仅自身」计采样停留的帧，「含子调用」也计后代。点列名排序。">Click a frame to focus, then use the path to go back. Press / to search frame names; use path:renderer;paint;raster;composite;blendTile to match that fragment anywhere in the full call path. Press Esc to clear or move up. Self counts terminal frames; Inclusive also counts descendants. Click column headings to sort.</p>
   <h3 data-zh="支持的输入">Accepted input</h3>
   <pre>main;read;parse 80
 main;draw 20</pre>
