@@ -1,3 +1,5 @@
+> **维护地址已变更。** [查看新版源码和文档](https://github.com/duyuuu2159/duyu-offline/blob/main/apps/stackgarden/README.zh-CN.md) · 本仓库保留原有版本与提交记录。
+
 # StackGarden · 采样记录对比
 
 [English](README.md) · MIT · 无运行依赖
